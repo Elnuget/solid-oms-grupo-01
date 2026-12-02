@@ -3,12 +3,11 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: Martes_GR_ 1
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Carlos Alberto Angulo Pizarro
+  - Ashley Estefanía Huertas Pinto
+  - Roberto Zamora Alcívar
 
 ## 2. Objetivo
 
@@ -20,7 +19,7 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |                        |                       |                    |
+| SRP       | `OrderService` contenía la lógica de generación de facturas junto con la coordinación de pedidos. | Se extrajo la generación de facturas hacia `InvoiceGenerator` (parcial; pendiente separar notificaciones). | El formato de las facturas puede cambiar sin modificar `OrderService`. |
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
