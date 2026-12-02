@@ -22,6 +22,12 @@ public class OrderManagementTest {
         check("Immediate payment", service.processOrder(regular, new CreditCardPayment()) == 9500);
         check("Deferred payment", service.processOrder(premium, new DeferredPayment()) == 0);
         check("VIP order payment", service.processOrder(vip, new CreditCardPayment()) == 8000);
+        Payment immediate = new CreditCardPayment();
+        Payment deferred = new DeferredPayment();
+        check("LSP immediate payment contract", immediate.pay(10000) == 10000);
+        check("LSP deferred payment contract", deferred.pay(10000) == 0);
+        check("LSP order immediate", service.processOrder(new Order("T5", 10000, "OTHER"), immediate) == 10000);
+        check("LSP order deferred", service.processOrder(new Order("T6", 10000, "OTHER"), deferred) == 0);
         check("Stored regular order", service.findOrder("T1") == regular);
         check("Stored deferred order", service.findOrder("T2") == premium);
         check("Unknown order", service.findOrder("missing") == null);

@@ -1,3 +1,6 @@
 public class CreditCardPayment extends Payment {
-    public long pay(long amountCents) { return amountCents; }
+    @Override
+    protected long collectNow(long amountCents) {
+        return amountCents;
+    }
 }
