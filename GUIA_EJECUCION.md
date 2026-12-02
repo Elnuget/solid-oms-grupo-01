@@ -97,10 +97,10 @@ La clase `OrderManagementTest` utiliza Java puro. Cada comprobación exitosa imp
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 8
+Passed: 17
 ```
 
-También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
+La suite ejecuta las 8 pruebas originales de regresión más las verificaciones adicionales de descuento VIP (20 %), sustitución polimórfica de pagos (LSP) y sustitución del repositorio alternativo `ListOrderRepository` (DIP). También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 

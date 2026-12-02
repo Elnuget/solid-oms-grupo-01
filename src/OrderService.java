@@ -1,8 +1,22 @@
 public class OrderService {
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
-    private final InvoiceGenerator invoices = new InvoiceGenerator();
-    private final OrderNotifier notifier = new OrderNotifier();
+    private final OrderRepository repository;
+    private final DiscountCalculator discounts;
+    private final InvoiceGenerator invoices;
+    private final OrderNotifier notifier;
+
+    public OrderService(
+            OrderRepository repository,
+            DiscountCalculator discounts,
+            InvoiceGenerator invoices,
+            OrderNotifier notifier) {
+        if (repository == null || discounts == null || invoices == null || notifier == null) {
+            throw new IllegalArgumentException("Dependencies must not be null");
+        }
+        this.repository = repository;
+        this.discounts = discounts;
+        this.invoices = invoices;
+        this.notifier = notifier;
+    }
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);

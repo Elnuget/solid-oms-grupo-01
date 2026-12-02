@@ -1,4 +1,3 @@
-
 # Order Management System – Aplicación de SOLID
 
 ## 1. Información del equipo
@@ -23,25 +22,22 @@ comportamiento funcional.
 | OCP       | `DiscountCalculator` decidía porcentajes mediante cadenas `if/else` rígidas sobre `customerType`, obligando a modificar su lógica en cada nuevo tipo de cliente. | Se introdujo la interfaz `DiscountPolicy`, `PercentageDiscountPolicy`, la extensión `VipDiscountPolicy` (20 %) y el registro en `DiscountCalculator` sin tocar `finalAmount`. | Se incorporó el descuento VIP y futuras promociones por extensión sin modificar la lógica estable de cálculo. |
 | LSP       | El contrato de `Payment` exigía devolver el monto completo cobrado, pero `DeferredPayment` devolvía `0`, obligando a `OrderService` a usar `instanceof DeferredPayment` como excepción especial. | Se definió en `Payment` un contrato explícito y verificado (`[0, amountCents]` según modalidad inmediata o diferida) mediante método plantilla `collectNow`, eliminando `instanceof` en `OrderService`. | Ambas modalidades son sustituibles de forma polimórfica y segura sin ramificaciones por tipo concreto. |
 | ISP       | `NotificationService` agrupaba `sendEmail`, `sendSMS` y `sendPush`, obligando a `EmailNotification` a lanzar `UnsupportedOperationException` y acoplando a `OrderNotifier` a canales no usados. | Se segregó el contrato en `EmailSender` con únicamente `sendEmail(String)`, eliminando métodos no soportados en `EmailNotification` y ajustando `OrderNotifier`. | Cada consumidor depende solo de las operaciones que necesita y nuevos canales podrán definirse independientemente sin romper implementaciones existentes. |
-| DIP       |                        |                       |                    |
+| DIP       | `OrderService` y `OrderNotifier` instanciaban e invocaban directamente clases concretas de bajo nivel (`MemoryOrderRepository` y `EmailNotification`), impidiendo sustituirlas sin modificar la lógica de negocio. | Se creó la abstracción `OrderRepository`, se implementó `MemoryOrderRepository` y el alternativo `ListOrderRepository`, y se inyectaron las dependencias por constructor en `OrderService` y `OrderNotifier` desde `Main`. | La lógica de negocio queda desacoplada de la persistencia y mensajería concretas, permitiendo intercambiar repositorios y facilitar pruebas aisladas. |
 
 ## 4. Verificación funcional
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora más significativa fue desacoplar `OrderService` mediante SRP, LSP y DIP. Originalmente concentraba facturación, notificaciones, reglas especiales con `instanceof` e instanciación directa del repositorio en memoria, de modo que cualquier cambio técnico o de negocio afectaba la clase central. Al separar responsabilidades e invertir dependencias hacia contratos claros como `OrderRepository`, `Payment` y `EmailSender`, fue posible incorporar el descuento VIP y sustituir `MemoryOrderRepository` por `ListOrderRepository` sin volver a modificar `OrderService`, manteniendo intactas todas las pruebas de regresión.
 
 ## 6. Instrucciones de ejecución
 
