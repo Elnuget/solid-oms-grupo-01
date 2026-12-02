@@ -19,7 +19,7 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       | `OrderService` contenía la lógica de generación de facturas junto con la coordinación de pedidos. | Se extrajo la generación de facturas hacia `InvoiceGenerator` (parcial; pendiente separar notificaciones). | El formato de las facturas puede cambiar sin modificar `OrderService`. |
+| SRP       | `OrderService` mezclaba la coordinación de pedidos con el formateo de facturas (`generateInvoice`) y el envío de confirmaciones (`sendNotification`), acumulando tres razones de cambio independientes. | Se delegó la facturación a `InvoiceGenerator` y la notificación de confirmación a `OrderNotifier`, dejando en `OrderService` únicamente la orquestación del flujo de pedido y consulta. | Cambios en el formato de factura o en el mensaje de confirmación se aíslan en sus clases dedicadas sin riesgo de regresiones en `OrderService`. |
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
